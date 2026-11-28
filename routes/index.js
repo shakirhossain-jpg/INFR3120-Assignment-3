@@ -20,7 +20,7 @@ router.get('/', async function(req, res, next) {
 });
 
 /* CREATE: GET Add Meal page*/
-router.get('/addmeal', function(req, res, next) {
+router.get('/addMeal', function(req, res, next) {
   res.render('addMeal', { title: 'Add Meals' });
 });
 
