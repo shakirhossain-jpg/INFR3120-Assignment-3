@@ -28,7 +28,7 @@
                 <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add Meal Plan
               </a>
               <a href="/editMeal" class="btn btn-outline-dark px-3">
-                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit Meal PLan
+                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit Meal Plan
               </a>
               <a href="/" class="btn btn-outline-dark px-3">
                 <i class="fa-solid fa-trash me-1" aria-hidden="true"></i>Delete Meal Plan
@@ -37,5 +37,45 @@
           </div>
         </div>
 
+        <!-- Right Box Container for Weekly Meal Plan Grid-->
+        <div class="col-12 col-lg-9">
+          <div class="p-4 rounded shadow-sm border bg-white">
+            <h2 class="h4 fw-bold mb-3">Weekly Meal Plan</h2>
+
+            <!-- Days listed in order-->
+             <% const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday',
+              'Friday', 'Saturday', 'Sunday']; %>
+
+            <!-- Simple Grid Showing Each Day-->
+             <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+              <% for (let i = 0; i < days.length; i++) { %>
+                <% const dayName = days[i]; %>
+                <% const meal = mealPlans ? mealPlans.find(m=> m.day === dayName) : null; %>
+
+                <div class="col">
+                  <!-- Cards for each day, to display all relevant information-->
+                  <div class="card h-100 border">
+                    <!--Day titles-->
+                    <div class="card-header bg-dark text-white"><%= dayName %></div>
+
+                    <!-- Meal information saved for each day-->
+                    <div class="card-body">
+                      <% if (meal) { %>
+                        <!--Details, (strong) tags emphasize the labels on display, bolds text-->
+                        <p class="m-1"><strong>Breakfast:</strong> <%= meal.breakfast %></p>
+                        <p class="m-1"><strong>Lunch:</strong> <%= meal.lunch %></p>
+                        <p class="m-1"><strong>Dinner:</strong> <%= meal.dinner %></p>
+                        <p class="m-1"><strong>Description:</strong> <%= meal.description %></p>
+                      <% } %>
+                    </div>
+                  </div>
+                </div>
+             <% } %>
+             </div>
+          </div>
+        </div>
+
+    <!---->
+    <%- include('footer') %>
   </body>
 </html>
