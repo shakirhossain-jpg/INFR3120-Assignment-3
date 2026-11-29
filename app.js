@@ -16,7 +16,7 @@ const mongoose = require('mongoose');
 
 mongoose.connect(process.env.MONGODB_URI)
   .then(() => console.log('Connected to MongoDB'))
-  .catch((err) => console.error('MongoDB Connection error;', err))
+  .catch((err) => console.error('MongoDB Connection error:', err))
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));

@@ -84,7 +84,7 @@ router.post('/editMeal', async function(req, res, next) {
 });
 
 /*DELETE: POST/DELETE Meal Plan by ID*/
-router.post('/deleteMeal/:id', async function(req, res) {
+router.post('/deleteMeal', async function(req, res) {
   try {
     /*Waits for a meal plan to be found and deleted*/
     await MealPlan.findByIdAndDelete(req.params.id);
