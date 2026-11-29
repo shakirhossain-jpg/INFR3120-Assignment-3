@@ -23,16 +23,31 @@
             </p>
 
             <!-- Buttons for Add/Delete plans-->
+            <!-- Add Meal Button-->
             <div class="d-flex flex-wrap justify-content-center gap-2">
               <a href="/addMeal" class="btn btn-dark px-3">
                 <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add Meal Plan
               </a>
+            <!-- Edit Meal Button (opens up edit meal form)-->
               <a href="/editMeal" class="btn btn-outline-dark px-3">
                 <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit Meal Plan
               </a>
-              <a href="/" class="btn btn-outline-dark px-3">
-                <i class="fa-solid fa-trash me-1" aria-hidden="true"></i>Delete Meal Plan
-              </a>
+            <!--Delete Meal Form-->
+            <form action="/deleteMeal" method="POST" class="w-100 mt-2 text-start">
+              <label for="deleteMealSelect" class="form-label small text-muted mb-1">
+                Delete a saved meal (By Day)
+              </label>
+              <div class="input-group input-group-sm">
+                <select id="deleteMealSelect" name="id" class="form-select" required>
+                  <option value="" selected disabled>Choose a day.</option>
+                  <% if (mealPlans && mealPlans.length > 0) { %>
+                    <% mealPlans.forEach(function(meal) { %>
+                      <option value="<%= meal._id %>"><%= meal.day %></option>
+                    <% }); %>
+                 <% } %>
+                </select>
+              </div>
+            </form>
             </div>
           </div>
         </div>

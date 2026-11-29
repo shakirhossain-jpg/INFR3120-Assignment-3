@@ -84,13 +84,15 @@ router.post('/editMeal', async function(req, res, next) {
 });
 
 /*DELETE: POST/DELETE Meal Plan by ID*/
-router.post('/deleteMeal/:id', async function(req, res, next) {
+router.post('/deleteMeal/:id', async function(req, res) {
   try {
+    /*Waits for a meal plan to be found and deleted*/
     await MealPlan.findByIdAndDelete(req.params.id);
+    /*Redirects back to home page to refresh new grid*/
     res.redirect('/');
   } catch (err) {
     console.error(err);
-    res.redirect('/');
+    res.status(500).send('Error deleting meal plan');
   }
 });
 
