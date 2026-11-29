@@ -1,13 +1,18 @@
 
 html, body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
   margin: 0;
   padding: 0;
+  /*Override Bootstrap default white background, to change to my wanted color*/
+  --bs-body-bg: #ebf3ee;
+  background-color: #ebf3ee;
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
 }
 
 a {
   color: #00B7FF;
+}
+
+/*Added class for slogan text to change the text color for slogan only*/
+.text-slogan-green {
+  color: #98d8b0;
 }
