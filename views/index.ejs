@@ -9,87 +9,95 @@
   </head>
   <body>
     <%- include('header') %>
-    <div class="row g-4 align-items-start">
-        <!-- Left Box Container -->
-        <div class="col-12 col-lg-3">
-          <div class="p-4 rounded shadow-sm border text-center bg-white">
-            <div class="mb-3 text-dark">
-              <i class="fa-solid fa-utensils fa-2x" aria-hidden="true"></i>
-            </div>
-
-            <h1 class="h3 fw-bold mb-2">Meal Plan Directory</h1>
-            <p class="text-muted small mb-4">
-              Add meals for Breakfast, Lunch, Dinner and Snacks towards your weekly dietary goals
-            </p>
-
-            <!-- Buttons for Add/Delete plans-->
-            <!-- Add Meal Button-->
-            <div class="d-flex flex-wrap justify-content-center gap-2">
-              <a href="/addMeal" class="btn btn-dark px-3">
-                <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add Meal Plan
-              </a>
-            <!-- Edit Meal Button (opens up edit meal form)-->
-              <a href="/editMeal" class="btn btn-outline-dark px-3">
-                <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit Meal Plan
-              </a>
-            <!--Delete Meal Form-->
-            <form action="/deleteMeal" method="POST" class="w-100 mt-2 text-start">
-              <label for="deleteMealSelect" class="form-label small text-muted mb-1">
-                Delete a saved meal (By Day)
-              </label>
-              <div class="input-group input-group-sm">
-                <select id="deleteMealSelect" name="id" class="form-select" required>
-                  <option value="" selected disabled>Choose a day.</option>
-                  <% if (mealPlans && mealPlans.length > 0) { %>
-                    <% mealPlans.forEach(function(meal) { %>
-                      <option value="<%= meal._id %>"><%= meal.day %></option>
-                    <% }); %>
-                 <% } %>
-                </select>
+    <!--Wrap main content to properly format the header/footer to stay 
+    at the top/bottom of pages, provides seperation between header and footer too-->
+      <div class="container-fluid my-4 flex-grow-1">
+      <div class="row g-4 align-items-start">
+          <!-- Left Box Container -->
+          <div class="col-12 col-lg-3">
+            <div class="p-4 rounded shadow-sm border text-center bg-white">
+              <div class="mb-3 text-dark">
+                <i class="fa-solid fa-utensils fa-2x" aria-hidden="true"></i>
               </div>
-            </form>
+
+              <h1 class="h3 fw-bold mb-2">Meal Plan Directory</h1>
+              <p class="text-muted small mb-4">
+                Add meals for Breakfast, Lunch, Dinner and Snacks towards your weekly dietary goals
+              </p>
+
+              <!-- Buttons for Add/Delete plans-->
+              <!-- Add Meal Button-->
+              <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="/addMeal" class="btn btn-dark px-3">
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Add Meal Plan
+                </a>
+              <!-- Edit Meal Button (opens up edit meal form)-->
+                <a href="/editMeal" class="btn btn-outline-dark px-3">
+                  <i class="fa-solid fa-pen me-1" aria-hidden="true"></i>Edit Meal Plan
+                </a>
+              <!--Delete Meal Form-->
+              <form action="/deleteMeal" method="POST" class="w-100 mt-2 text-start">
+                <label for="deleteMealSelect" class="form-label small text-muted mb-1">
+                  Delete a saved meal (By Day)
+                </label>
+                <div class="input-group input-group-sm">
+                  <select id="deleteMealSelect" name="id" class="form-select" required>
+                    <option value="" selected disabled>Choose a day.</option>
+                    <% if (mealPlans && mealPlans.length > 0) { %>
+                      <% mealPlans.forEach(function(meal) { %>
+                        <option value="<%= meal._id %>"><%= meal.day %></option>
+                      <% }); %>
+                  <% } %>
+                  </select>
+                 <button type="submit" class="btn btn-outline-danger">
+                  <i class="fa-solid fa-trash me-1" aria-hidden="true"></i>
+                  Delete
+                </button> 
+                </div>
+              </form>
+              </div>
             </div>
           </div>
-        </div>
 
-        <!-- Right Box Container for Weekly Meal Plan Grid-->
-        <div class="col-12 col-lg-9">
-          <div class="p-4 rounded shadow-sm border bg-white">
-            <h2 class="h4 fw-bold mb-3">Weekly Meal Plan</h2>
+          <!-- Right Box Container for Weekly Meal Plan Grid-->
+          <div class="col-12 col-lg-9">
+            <div class="p-4 rounded shadow-sm border bg-white">
+              <h2 class="h4 fw-bold mb-3">Weekly Meal Plan</h2>
 
-            <!-- Days listed in order-->
-             <% const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday',
-              'Friday', 'Saturday', 'Sunday']; %>
+              <!-- Days listed in order-->
+              <% const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday',
+                'Friday', 'Saturday', 'Sunday']; %>
 
-            <!-- Simple Grid Showing Each Day-->
-             <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
-              <% for (let i = 0; i < days.length; i++) { %>
-                <% const dayName = days[i]; %>
-                <% const meal = mealPlans ? mealPlans.find(m=> m.day === dayName) : null; %>
+              <!-- Simple Grid Showing Each Day-->
+              <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+                <% for (let i = 0; i < days.length; i++) { %>
+                  <% const dayName = days[i]; %>
+                  <% const meal = mealPlans ? mealPlans.find(m=> m.day === dayName) : null; %>
 
-                <div class="col">
-                  <!-- Cards for each day, to display all relevant information-->
-                  <div class="card h-100 border">
-                    <!--Day titles-->
-                    <div class="card-header bg-dark text-white"><%= dayName %></div>
+                  <div class="col">
+                    <!-- Cards for each day, to display all relevant information-->
+                    <div class="card h-100 border">
+                      <!--Day titles-->
+                      <div class="card-header bg-dark text-white"><%= dayName %></div>
 
-                    <!-- Meal information saved for each day-->
-                    <div class="card-body">
-                      <% if (meal) { %>
-                        <!--Details, (strong) tags emphasize the labels on display, bolds text-->
-                        <p class="m-1"><strong>Breakfast:</strong> <%= meal.breakfast %></p>
-                        <p class="m-1"><strong>Lunch:</strong> <%= meal.lunch %></p>
-                        <p class="m-1"><strong>Dinner:</strong> <%= meal.dinner %></p>
-                        <p class="m-1"><strong>Description:</strong> <%= meal.description %></p>
-                      <% } %>
+                      <!-- Meal information saved for each day-->
+                      <div class="card-body">
+                        <% if (meal) { %>
+                          <!--Details, (strong) tags emphasize the labels on display, bolds text-->
+                          <p class="m-1"><strong>Breakfast:</strong> <%= meal.breakfast %></p>
+                          <p class="m-1"><strong>Lunch:</strong> <%= meal.lunch %></p>
+                          <p class="m-1"><strong>Dinner:</strong> <%= meal.dinner %></p>
+                          <p class="m-1"><strong>Description:</strong> <%= meal.description %></p>
+                        <% } %>
+                      </div>
                     </div>
                   </div>
-                </div>
-             <% } %>
-             </div>
+              <% } %>
+              </div>
+            </div>
           </div>
         </div>
-
+        </div>
     <!---->
     <%- include('footer') %>
   </body>
